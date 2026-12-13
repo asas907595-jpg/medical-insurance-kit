@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>병원 종별 건강보험 본인부담률 계산기 (의원·병원·종합·상급) | 메디케어랩</title>
+<meta name="description" content="의원 30%, 병원 40%, 종합병원 50%, 상급종합병원 60%+진찰료 전액. 2026년 국민건강보험법 시행령 별표2 기준으로 외래·입원 본인부담금을 계산합니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d9488">
+<link rel="canonical" href="https://asas907595-jpg.github.io/medical-insurance-kit/calculators/hospital-copay.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="메디케어랩">
+<meta property="og:title" content="병원 종별 건강보험 본인부담률 계산기">
+<meta property="og:description" content="병원 규모와 진료비로 본인부담금과 공단부담금을 계산합니다.">
+<meta property="og:url" content="https://asas907595-jpg.github.io/medical-insurance-kit/calculators/hospital-copay.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="메디케어랩 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.2l2.1-5.4 3.1 10.4L14 9.6l1.8 2.4H21"/></svg>
+      </span>
+      <span class="brand-text"><b>메디케어랩</b><span>MediCare Kit</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
+    <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
+      <a href="../calculators/indemnity.html">실비 계산기</a>
+      <a href="../calculators/copay-cap.html">상한제 환급</a>
+      <a href="../calculators/hospital-copay.html">병원비 계산</a>
+      <a href="../calculators/health-checkup.html">검진 대상</a>
+      <a href="../guides/index.html">가이드</a>
+      <a class="nav-cta" href="../calculators/index.html">계산기 모음</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치">
+        <a href="../index.html">홈</a><span aria-hidden="true">/</span>
+        <a href="../calculators/index.html">계산기</a><span aria-hidden="true">/</span>
+        <span>병원별 본인부담률</span>
+      </nav>
+      <h1>병원 종별 본인부담률 계산기</h1>
+      <p class="lead">같은 진료라도 <strong>의원 30%, 병원 40%, 종합병원 50%, 상급종합병원 60%(+진찰료 전액)</strong>로 본인부담이 달라집니다. 진료비와 병원 규모를 넣으면 내가 낼 금액과 공단이 내는 금액을 나눠 보여줍니다.</p>
+      <div class="article-meta">
+        <span class="pill pill-teal">시행령 별표2 기준</span>
+        <span class="pill">외래·입원</span>
+        <span class="pill">6세 미만·임신부·65세</span>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <form class="calc-form" id="hospital-form" novalidate>
+        <div class="calc-form-head">
+          <b>진료 정보 입력</b>
+          <span class="pill pill-blue">실시간 계산</span>
+        </div>
+        <div class="calc-form-body">
+          <fieldset class="fieldset">
+            <legend>1. 진료 형태</legend>
+            <div class="chips" role="radiogroup" aria-label="진료 형태">
+              <label class="chip"><input type="radio" name="mode" value="outpatient" checked><span>외래(통원)</span></label>
+              <label class="chip"><input type="radio" name="mode" value="inpatient"><span>입원</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>2. 의료기관</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="kind">기관 종류</label>
+                <select id="kind">
+                  <option value="clinic" selected>의원 (동네 병원)</option>
+                  <option value="hospital">병원</option>
+                  <option value="general">종합병원</option>
+                  <option value="tertiary">상급종합병원 (대학병원)</option>
+                  <option value="pharmacy">약국 (처방조제)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="patient">환자 구분</label>
+                <select id="patient">
+                  <option value="general" selected>일반</option>
+                  <option value="child">6세 미만 아동</option>
+                  <option value="pregnant">임신부</option>
+                  <option value="senior">65세 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <span class="field-label">지역</span>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="area" value="urban" checked><span>동 지역</span></label>
+                <label class="chip"><input type="radio" name="area" value="rural"><span>읍·면 지역</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>3. 진료비</legend>
+            <div class="field">
+              <label for="total">요양급여비용 총액 <span class="unit">원</span></label>
+              <input type="text" id="total" data-format="won" inputmode="numeric" value="50,000" autocomplete="off">
+              <span class="help">영수증의 급여 총액(공단부담금 + 본인부담금)</span>
+            </div>
+            <div class="field" id="consult-row" hidden>
+              <label for="consult">진찰료 <span class="unit">원</span></label>
+              <input type="text" id="consult" data-format="won" inputmode="numeric" value="20,000" autocomplete="off">
+              <span class="help">상급종합병원은 진찰료를 전액 부담합니다.</span>
+            </div>
+            <div class="field" id="meal-row" hidden>
+              <label for="meal">입원 식대 <span class="unit">원</span></label>
+              <input type="text" id="meal" data-format="won" inputmode="numeric" value="0" autocomplete="off">
+              <span class="help">식대는 50%를 부담합니다.</span>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block" type="submit" id="calc-submit">본인부담금 다시 계산</button>
+        </div>
+      </form>
+
+      <aside class="result-panel" aria-live="polite">
+        <div class="rp-label"><span aria-hidden="true">●</span> 내가 낼 본인부담금</div>
+        <div class="result-main" id="result-copay">—</div>
+        <div class="result-sub" id="result-sub">값을 입력하면 바로 계산됩니다.</div>
+        <div class="result-mini">
+          <div><div class="k">실제 부담률</div><div class="v" id="result-rate">—</div></div>
+          <div><div class="k">공단부담금</div><div class="v" id="result-insurer">—</div></div>
+          <div><div class="k">급여 총액</div><div class="v" id="result-total">—</div></div>
+        </div>
+        <div class="receipt">
+          <h4>계산 내역</h4>
+          <div id="result-rows"></div>
+        </div>
+        <div class="result-note" id="result-note"></div>
+        <ul class="result-note" id="result-notes" style="list-style:none;padding-left:0;margin-bottom:0;"></ul>
+      </aside>
+    </div>
+
+    <section class="section" style="padding-top:8px;">
+      <div class="wrap-narrow" style="margin:0;">
+        <h2>의료기관 종별 본인부담률</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>국민건강보험법 시행령 별표2 · 외래 일반환자 기준</caption>
+            <thead><tr><th scope="col">기관</th><th scope="col">동 지역</th><th scope="col">읍·면 지역</th><th scope="col">입원</th></tr></thead>
+            <tbody>
+              <tr><td>의원</td><td class="num">30%</td><td class="num">30%</td><td class="num">20%</td></tr>
+              <tr><td>병원</td><td class="num">40%</td><td class="num">35%</td><td class="num">20%</td></tr>
+              <tr><td>종합병원</td><td class="num">50%</td><td class="num">45%</td><td class="num">20%</td></tr>
+              <tr><td>상급종합병원</td><td class="num">진찰료 전액 + 나머지 60%</td><td class="num">동일</td><td class="num">20%</td></tr>
+              <tr><td>약국(처방조제)</td><td class="num">30%</td><td class="num">30%</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="t-small">입원은 식대 50%가 별도로 더해집니다. 상급종합병원 2·3·4인실 입원료, 16일 이상 장기입원은 입원료 본인부담률이 더 높습니다.</p>
+
+        <h2>이런 경우 본인부담이 달라집니다</h2>
+        <ul>
+          <li><strong>6세 미만 아동</strong>: 일반 본인부담률의 70% (상급종합병원 진찰료는 전액)</li>
+          <li><strong>임신부 외래</strong>: 의원 10%, 병원 20%, 종합병원 30%, 상급종합 40%</li>
+          <li><strong>65세 이상 의원 외래</strong>: 1만 5천 원 이하 1,500원, 구간별 10%·20%·30%</li>
+          <li><strong>경증질환 상급종합 외래</strong>: 본인부담 100% (연간 외래 365회 초과분은 90%)</li>
+          <li><strong>선별급여</strong>: 항목별 30·50·80·90·95% 적용</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <p><b>진료의뢰서가 없으면 전액 부담입니다.</b> 상급종합병원 외래는 1단계 기관의 진료의뢰서가 필요합니다. 응급·분만·등록 장애인·가정의학과 진료 등 예외는 <a href="../guides/referral-system.html">진료의뢰서 가이드</a>에서 확인하세요.</p>
+        </div>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>영수증의 '급여'와 '비급여'는 어떻게 다른가요?</summary>
+            <div class="faq-body"><p>급여는 건강보험이 적용되는 진료로, 총액 중 20~60%를 본인이 냅니다. 비급여는 건강보험이 적용되지 않아 전액 본인이 부담합니다. 이 계산기는 급여만 계산합니다.</p></div>
+          </details>
+          <details>
+            <summary>같은 병원인데 본인부담률이 다르게 나오는 이유는?</summary>
+            <div class="faq-body"><p>진찰료·입원료·식대·선별급여·특수재료 등 항목별로 본인부담률이 다르게 적용됩니다. 계산기는 평균적인 급여 항목을 가정한 추정치입니다.</p></div>
+          </details>
+          <details>
+            <summary>약국 본인부담률이 40~50%가 될 수 있나요?</summary>
+            <div class="faq-body"><p>경증질환으로 상급종합·종합병원 외래 처방을 받아 원외처방전으로 조제하면 약국 본인부담률이 50%·40%로 높아집니다. 일반 처방은 30%입니다.</p></div>
+          </details>
+        </div>
+
+        <p class="disclaimer"><b>참고</b> 이 계산 결과는 급여 항목의 일반 기준을 적용한 추정치입니다. 실제 본인부담금은 개별 항목의 부담률, 병실 종류, 선별급여 여부에 따라 달라집니다.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.2l2.1-5.4 3.1 10.4L14 9.6l1.8 2.4H21"/></svg>
+          </span>
+          <span class="brand-text"><b>메디케어랩</b><span>MediCare Kit</span></span>
+        </a>
+        <p class="footer-about">실비보험·병원비·건강검진을 숫자로 확인하는 계산기 허브. 2026년 기준 법령과 표준약관을 반영했습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="../calculators/indemnity.html">실손보험 환급금</a></li>
+          <li><a href="../calculators/copay-cap.html">본인부담상한제</a></li>
+          <li><a href="../calculators/hospital-copay.html">병원 종별 본인부담</a></li>
+          <li><a href="../calculators/health-checkup.html">건강검진 대상자</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>가이드</h4>
+        <ul>
+          <li><a href="../guides/indemnity-generations.html">실비 1~4세대 비교</a></li>
+          <li><a href="../guides/copay-cap-refund.html">상한제 환급 신청</a></li>
+          <li><a href="../guides/noncovered-claims.html">비급여 청구 서류</a></li>
+          <li><a href="../guides/cancer-screening.html">6대 암검진</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year="now">2026</span> 메디케어랩. 참고용 정보이며 보험 중개·의료 자문이 아닙니다.</p>
+      <p>문의 asas907593@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="quickbar" aria-label="모바일 빠른 메뉴">
+  <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg>홈</a>
+  <a href="../calculators/indemnity.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>실비</a>
+  <a href="../calculators/health-checkup.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12h-5l-2 5-3-10-2 5H4"/></svg>검진</a>
+  <a href="../guides/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 8h6M9 12h6"/></svg>가이드</a>
+</nav>
+
+<script src="../js/calc-engine.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/calc-hospital.js"></script>
+</body>
+</html>

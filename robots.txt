@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asas907595-jpg.github.io/medical-insurance-kit/sitemap.xml
