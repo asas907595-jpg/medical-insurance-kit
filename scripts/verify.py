@@ -325,7 +325,7 @@ for rel in HTML_FILES:
             expected_url = BASE + "/" + rel[:-len("index.html")]
         check(rel + " canonical 일치", d.canonical == expected_url,
               "%s != %s" % (d.canonical, expected_url))
-        check(rel + " 문의 이메일", "asas907593@gmail.com" in src)
+        check(rel + " 문의 이메일", "asas907595@gmail.com" in src)
         check(rel + " 개인정보처리방침 링크", "privacy.html" in src)
 
     # 스타일시트
